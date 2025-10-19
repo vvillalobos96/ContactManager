@@ -1,0 +1,65 @@
+﻿<!--Virginia Villalobos
+    COP4813.0M1
+    Details.cshtml
+    --This page contains the labels, values, & buttons to be displayed on the details page.
+    --It shows all of the contact info for the specified contact; name, email, phone, category, organization, & date added
+    --The Edit button takes to you the edit page
+    --The Delete button takes you to a delete confirmation page
+    --The Home button takes you to the index page
+-->
+@model Contact
+
+@{
+    string title = "Contact Details";
+    ViewBag.Title = title;
+}
+
+
+<h2>@ViewBag.Title</h2>
+
+<form asp-action="Details" method="post">
+    <!--Holds the validation text-->
+    <div asp-validation-summary="All"
+         class="text-danger">
+    </div>
+
+    <!--Tables holding contact details-->
+    <table class="table table-bordered">
+        <tr>
+            <td>Name:</td>
+            <td>@Model.FirstName @Model.LastName</td>
+        </tr>
+        <tr>
+            <td>Phone:</td>
+            <!--Format for phone is xxx-xxx-xxxx-->
+            <td>@string.Format("{0}-{1}-{2}", Model.Phone.Substring(0,3), Model.Phone.Substring(3,3), Model.Phone.Substring(6,4))</td>
+        </tr>
+        <tr>
+            <td>Email:</td>
+            <td>@Model.Email</td>
+        </tr>
+        <tr>
+            <td>Category:</td>
+            <td>@Model.Category.Name</td>
+        </tr>
+        <tr>
+            <td>Organization:</td>
+            <td>@Model.Organization</td>
+        </tr>
+        <tr>
+            <td><label asp-for="DateAdded">Date Added:</label></td>
+            <!--Format for date is MM/DD/YYYY at HH:mm PM/AM-->
+            <td>@Model.DateAdded.ToString("d") at @Model.DateAdded.ToString("t")</td>
+        </tr>
+    </table>
+
+
+
+    <input type="hidden" asp-for="ContactId" />
+    <a asp-controller="Contact" asp-action="Edit" asp-route-id="@Model.ContactId"
+       class="btn btn-primary">Edit</a>
+    <a asp-controller="Contact" asp-action="Delete" asp-route-id="@Model.ContactId"
+       class="btn btn-primary">Delete</a>
+    <a asp-controller="Home" asp-action="Index"
+       class="btn btn-primary">Home</a>
+</form>

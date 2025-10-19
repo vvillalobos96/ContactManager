@@ -1,0 +1,85 @@
+﻿<!--Virginia Villalobos
+    COP4813.0M1
+    Edit.cshtml
+    --This page contains the labels, values, & buttons to be displayed on the Edit & Add pages.
+    --When the action is 'edit,' display all the fields with the current contacts information
+        --Clicking the Edit button will update the information for that contact
+        --Clicking the Cancel button will take you back to the contact details page
+    --When the action is 'add,' display all the fields as empty
+        --Clicking the Add button will add the new contact to the table & grab the sysdate to populate the DateAdded field
+        --Clicking the Cancel button will take you back to the index page
+-->
+
+@model Contact
+
+@{
+    string title = ViewBag.Action + " Contact";
+    ViewBag.Title = title;
+}
+
+<h2>@ViewBag.Title</h2>
+
+<form asp-action="Edit" method="post">
+    <!--Display validation error text-->
+    <div asp-validation-summary="All"
+         class="text-danger">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" asp-for="FirstName">First Name</label>
+        <input asp-for="FirstName" class="form-control">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" asp-for="LastName">Last Name</label>
+        <input asp-for="LastName" class="form-control">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" asp-for="Phone">Phone Number</label>
+        <input asp-for="Phone" class="form-control">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" asp-for="Email">Email Address</label>
+        <input asp-for="Email" class="form-control">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" asp-for="CategoryId">Category</label>
+        <select asp-for="CategoryId" class="form-select">
+            <option value="">Select a category</option>
+            @foreach (Category g in ViewBag.Categories)
+            {
+                <option value="@g.CategoryId">
+                    @g.Name
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" asp-for="Organization">Organization</label>
+        <input asp-for="Organization" class="form-control">
+    </div>
+
+    <input type="hidden" asp-for="ContactId" />
+
+    <button type="submit" class="btn btn-primary">
+        @ViewBag.Action
+    </button>
+
+    @if (ViewBag.Action == "Add")
+    {
+        <!--Auto generate DateAdded field-->
+        <input type="hidden" asp-for="DateAdded" />
+        <a asp-controller="Home" asp-action="Index"
+           class="btn btn-primary">Cancel</a>
+    }
+    else
+    {
+        <a asp-controller="Contact" asp-action="Details" asp-route-id="@Model.ContactId"
+           class="btn btn-primary">Cancel</a>
+    }
+
+</form>

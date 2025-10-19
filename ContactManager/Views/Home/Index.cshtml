@@ -1,0 +1,50 @@
+﻿<!--Virginia Villalobos
+    COP4813.0M1
+    Index.cshtml
+    --This page contains the labels, values, & buttons to be displayed on the Index page.
+    --It returns the list of contacts name, phone, email, & category
+    --The Add Contact link takes to you the edit page with the action 'Add.'
+    --Clicking on the link for the first or last name of a contact will take you to the details page for that contact
+-->
+
+@model List<Contact>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<a asp-controller="Contact" asp-action="Add" class="link">Add Contact</a>
+<table class="table table-hover">
+    <thead><!--Table headers-->
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Category</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var contact in Model)
+        {
+            <tr>
+                <td>
+                    <a asp-controller="Contact" asp-action="Details"
+                       asp-route-id="@contact.ContactId"
+                       asp-route-slug="@contact.Slug" class="link">@contact.FirstName</a>
+                </td>
+                <td>
+                    <a asp-controller="Contact" asp-action="Details"
+                       asp-route-id="@contact.ContactId"
+                       asp-route-slug="@contact.Slug" class="link">@contact.LastName</a>
+                </td>
+                <!--Format phone as xxx-xxx-xxxx-->
+                <td>@string.Format("{0}-{1}-{2}", contact.Phone.Substring(0, 3), contact.Phone.Substring(3, 3), contact.Phone.Substring(6, 4))</td>
+                <td>@contact.Email</td>
+                <td>@contact.Category.Name</td>
+
+
+            </tr>
+        }
+    </tbody>
+</table>

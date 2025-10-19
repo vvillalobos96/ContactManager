@@ -1,0 +1,28 @@
+﻿<!--Virginia Villalobos
+    COP4813.0M1
+    Delete.cshtml
+    --This page contains the text & buttons to be displayed on the delete confirmation page.
+    --It asks the user if they're sure that they want to delete the contact in question
+    --The Yes button removes the current contacts information from the table
+    --The No button takes you back to the details page
+-->
+
+@model Contact
+
+
+@{
+    ViewBag.Title = "Delete Contact";
+}
+
+<h2>Delete Contact</h2>
+
+<p>Do you really want to delete <b>@Model.FirstName @Model.LastName</b>?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="ContactId" />
+    <button type="submit" class="btn btn-primary">
+        Yes
+    </button>
+    <a asp-controller="Contact" asp-action="Details" asp-route-id="@Model.ContactId"
+       class="btn btn-primary">No</a>
+</form>
